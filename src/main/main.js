@@ -47,7 +47,16 @@ let lastPayload = null; // 화면이 아직 안 열렸을 때 보낸 결과를 �
 let alertTracker = createAlertTracker(); // 앱 준비 뒤 저장된 상태로 다시 만든다
 let alertsPath = null;
 
+// 시연 모드(홍보 영상 녹화용): CUW_DEMO_FILE에 적힌 JSON({metrics:[…]})을 서버 응답 대신 읽는다.
+// 토큰·네트워크를 쓰지 않고, 화면·알림·메뉴바는 진짜 앱 그대로 움직인다. 환경 변수가 없으면 꺼져 있다.
+const DEMO_FILE = process.env.CUW_DEMO_FILE || null;
+
 async function loadUsage() {
+  if (DEMO_FILE) {
+    const demo = readJson(DEMO_FILE, null);
+    if (!demo || !Array.isArray(demo.metrics)) return { error: 'format' };
+    return { metrics: demo.metrics, fetchedAt: new Date().toISOString(), error: null };
+  }
   const tokenResult = await getToken();
   if (tokenResult.error) return { error: tokenResult.error };
 
@@ -181,7 +190,7 @@ app.whenReady().then(() => {
   setInterval(() => trayCtl.update(lastGoodMetrics ?? []), 30_000);
 
   refresh(true);
-  setInterval(() => refresh(false), POLL_INTERVAL_MS);
+  setInterval(() => refresh(DEMO_FILE ? true : false), DEMO_FILE ? 1000 : POLL_INTERVAL_MS);
 
   // 새 버전 알림: 하루 한 번 GitHub 최신 Release 태그만 확인 → 위젯 하단 띠에 표시
   startUpdateCheck({
