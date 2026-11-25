@@ -1,6 +1,6 @@
 // src/main/banner.js
 // 맥 알림 배너 — 서명 안 된 앱은 시스템 알림이 막히거나(Electron 42+) 다른 앱 이름·아이콘으로 떠서,
-// 위젯이 직접 화면 오른쪽 위에 맥 알림 모양의 작은 창을 띄운다(마스코트 아이콘 · "사용량 · 지금").
+// 위젯이 직접 화면 왼쪽 위에 맥 알림 모양의 작은 창을 띄운다(마스코트 아이콘 · "사용량 · 지금").
 // 몇 초 뒤 저절로 사라지고, 누르면 바로 닫힌다. 알림 센터에는 남지 않는다.
 import { BrowserWindow, ipcMain, screen } from 'electron';
 import { fileURLToPath } from 'node:url';
@@ -47,11 +47,11 @@ export function createBanner() {
     });
   }
 
-  // 위젯이 있는 화면의 오른쪽 위(메뉴바 바로 아래)에 띄운다
+  // 위젯이 있는 화면의 왼쪽 위(메뉴바 바로 아래)에 띄운다
   function place(near) {
     const display = near ? screen.getDisplayMatching(near) : screen.getPrimaryDisplay();
     const a = display.workArea;
-    win.setBounds({ x: a.x + a.width - WIDTH - EDGE, y: a.y + EDGE, width: WIDTH, height: HEIGHT });
+    win.setBounds({ x: a.x + EDGE, y: a.y + EDGE, width: WIDTH, height: HEIGHT });
   }
 
   ipcMain.on('banner:done', () => {
