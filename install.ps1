@@ -1,4 +1,4 @@
-# 사용량 위젯 (비공식) — 윈도우 설치·업데이트
+# Claude Code 사용량 위젯 — 윈도우 설치·업데이트
 #   irm https://raw.githubusercontent.com/bmarketer/claude-usage-widget/main/install.ps1 | iex
 #
 # PowerShell로 받은 파일에는 "인터넷에서 받은 파일" 표시가 붙지 않아 SmartScreen 경고 없이 설치된다.
@@ -13,7 +13,7 @@ $Tmp = Join-Path $env:TEMP ('cuw-' + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $Tmp | Out-Null
 
 try {
-  Write-Host '사용량 위젯(비공식)을 내려받는 중이에요...'
+  Write-Host '사용량 위젯을 내려받는 중이에요...'
   $ExePath = Join-Path $Tmp $Exe
   $SumsPath = Join-Path $Tmp 'SHA256SUMS.txt'
   Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Exe" -OutFile $ExePath

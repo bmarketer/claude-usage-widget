@@ -1,11 +1,10 @@
-# 사용량 위젯 for Claude Code (비공식)
+# Claude Code 사용량 위젯 (macOS · Windows)
 
 Claude Code 사용량(세션 5시간 · 주간 · 모델별 · 추가 크레딧)을 바탕화면에 띄워 두는 작은 위젯이에요.
 맥과 윈도우에서 쓸 수 있어요.
 
-> **비공식 프로젝트예요.** Anthropic과 관련이 없고, Anthropic이 만들거나 후원·보증한 앱이 아니에요.
-> "Claude"와 "Claude Code"는 Anthropic의 상표예요. 이 위젯은 Claude Code의 `/usage` 화면이 쓰는
-> 공개되지 않은 주소를 읽어 와서, Anthropic이 형식을 바꾸거나 막으면 언제든 동작을 멈출 수 있어요.
+> 이 위젯은 Claude Code의 `/usage` 화면이 쓰는 공개되지 않은 주소를 읽어 와서,
+> Anthropic이 형식을 바꾸거나 막으면 언제든 동작을 멈출 수 있어요.
 >
 > 공식 설치 링크는 이 README의 명령뿐이에요. 다른 곳에서 받은 설치 파일·스크립트는 실행하지 마세요.
 
@@ -75,3 +74,7 @@ npm run dist:win          # 윈도우: electron-builder NSIS (윈도우에서 �
 ```
 
 라이선스: MIT (Pretendard 글꼴은 SIL OFL 1.1)
+
+---
+
+"Claude"와 "Claude Code"는 Anthropic의 상표예요. 이 위젯은 Anthropic과 무관한 개인 프로젝트예요.

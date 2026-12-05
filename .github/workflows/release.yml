@@ -114,10 +114,10 @@ jobs:
         run: cd out && sha256sum ClaudeUsageWidget-mac-arm64.zip ClaudeUsageWidget-mac-arm64.dmg ClaudeUsageWidget-win-x64.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v3
         with:
-          name: 사용량 위젯 ${{ github.ref_name }} (비공식)
+          name: Claude Code 사용량 위젯 ${{ github.ref_name }}
           generate_release_notes: true
           body: |
-            Claude Code 사용량 위젯 — **비공식** 프로젝트예요(Anthropic과 무관).
+            Claude Code 사용량 위젯 (macOS · Windows)
 
             ## 설치
             **맥** (Apple Silicon) — 터미널:
